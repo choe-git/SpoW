@@ -24,11 +24,18 @@ function App() {
       });
   }, []);
 
-  if (loading) return <div style={StyleSheet.content}>로딩 중...</div>;
+  if (loading) return <div style={styles.center}>로딩 중...</div>;
 return (
     <div style={styles.container}>
       <header style={styles.header}>
-        <h1>☁️ SpoW Music</h1>
+        <h1>SpoW Music</h1>
+        {musicData && (
+          <div style={styles.weatherInfo}>
+            <span style={styles.weatherBadge}>
+              현재 날씨: {musicData.weather}
+            </span>
+          </div>
+        )}
         <p>현재 위치 기반 추천 리스트</p>
       </header>
 
@@ -39,7 +46,7 @@ return (
             <div style={styles.info}>
               <h3 style={styles.title}>{track.name}</h3>
               <p style={styles.artist}>{track.artist}</p>
-              <a href={track.spotify_url} target="_blank" rel="noreferrer" style={styles.button}>
+              <a href={track.link} target="_blank" rel="noreferrer" style={styles.button}>
                 Spotify에서 듣기
               </a>
             </div>
